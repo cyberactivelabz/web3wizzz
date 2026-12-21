@@ -4,8 +4,7 @@
 
 @font-face {
   font-family: 'Billo';
-  src: url('/fonts/Billo.woff2') format('woff2'), url('/fonts/Billo.woff') format('woff'),
-    url('/fonts/Billo.ttf') format('truetype');
+  src: url('/fonts/Billo.woff2') format('woff2'), url('/fonts/Billo.woff') format('woff');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -91,35 +90,47 @@
   overflow: hidden;
 }
 
-.project-preview__grid {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: linear-gradient(rgb(var(--color-ink) / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--color-ink) / 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(circle at 75% 25%, black, transparent 68%);
-  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+.stack-marquee {
+  overflow: hidden;
 }
 
-.project-preview__signal {
-  position: absolute;
-  right: 18%;
-  top: 18%;
-  width: 34%;
-  aspect-ratio: 1;
-  border: 1px solid rgb(var(--color-ink) / 0.2);
-  border-radius: 50%;
-  box-shadow: 0 0 0 14px rgb(var(--color-ink) / 0.04), 0 0 0 28px rgb(var(--color-ink) / 0.03);
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+.stack-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: stack-marquee-scroll 40s linear infinite;
 }
 
-.project-preview__signal::after {
-  position: absolute;
-  inset: 45%;
-  border-radius: 50%;
-  background: rgb(var(--color-ink) / 0.38);
-  content: '';
+.stack-marquee__logo {
+  opacity: 0.6;
+}
+
+.stack-marquee__logo--brand {
+  filter: grayscale(1);
+}
+
+.stack-marquee__logo--image {
+  filter: grayscale(1);
+}
+
+:root.dark .stack-marquee__logo--brand {
+  filter: grayscale(1) invert(1);
+}
+
+:root.dark .stack-marquee__logo--image {
+  filter: grayscale(1) invert(1);
+}
+
+.stack-marquee:hover .stack-marquee__track,
+.stack-marquee:focus-within .stack-marquee__track {
+  animation-play-state: paused;
+}
+
+.stack-marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 .project-index {
@@ -128,12 +139,8 @@
   letter-spacing: 0.16em;
 }
 
-.group:hover .project-preview__grid {
-  transform: scale(1.12) translate(-10px, 8px);
-}
-
-.group:hover .project-preview__signal {
-  transform: scale(1.18) rotate(25deg);
+.brand-mark {
+  font-family: 'Billo', 'Brush Script MT', 'Segoe Script', cursive;
 }
 
 @keyframes signal-pulse {
@@ -151,6 +158,12 @@
 @keyframes signal-orbit {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes stack-marquee-scroll {
+  to {
+    transform: translateX(-50%);
   }
 }
 
@@ -212,21 +225,13 @@
 
 @layer components {
   .sheet {
-    @apply mx-auto w-full max-w-[1180px] bg-surface/95;
+    @apply mx-auto w-full max-w-[1180px] bg-surface/95 font-sans;
     background-image: radial-gradient(rgb(var(--color-ink) / 0.045) 0.6px, transparent 0.6px);
     background-size: 7px 7px;
   }
 
   .sheet > * {
     position: relative;
-  }
-
-  .magnetic-cta {
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .magnetic-cta:hover {
-    transform: translate3d(3px, -3px, 0);
   }
 
   .gutter {
@@ -265,6 +270,18 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .stack-marquee {
+    overflow-x: auto;
+  }
+
+  .stack-marquee__track {
+    animation: none;
+  }
+
+  .stack-marquee__group[aria-hidden='true'] {
+    display: none;
   }
 
   *,

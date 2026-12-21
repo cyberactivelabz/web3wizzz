@@ -1,10 +1,9 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
 import {
-  ArrowUpRightIcon,
-  ExternalLinkIcon,
   FileTextIcon,
   GithubIcon,
+  LinkIcon,
 } from '../components/Icons';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
@@ -22,13 +21,14 @@ function ProjectCard({ project }: { project: Project }) {
       style={{ transformPerspective: 900 }}
       className="group flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-ink"
     >
-      {/* Preview panel: flat grey field with the project name set large */}
-      <div className="project-preview flex aspect-[4/3] items-end bg-panel p-6">
-        <span className="project-preview__grid" aria-hidden="true" />
-        <span className="project-preview__signal" aria-hidden="true" />
-        <p className="display text-[clamp(1.5rem,3.4vw,2.25rem)] text-ink/15 transition-colors duration-300 group-hover:text-ink/30">
-          {project.title}
-        </p>
+      <div className="project-preview aspect-[1.91/1] bg-panel">
+        <img
+          src={project.ogImage}
+          alt={`Open Graph preview for ${project.title}`}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
       </div>
 
       <div className="flex flex-1 flex-col p-6">
@@ -57,7 +57,7 @@ function ProjectCard({ project }: { project: Project }) {
             )}
             {project.demo && (
               <a href={project.demo} target="_blank" rel="noreferrer" className={linkCls}>
-                <ExternalLinkIcon className="h-3.5 w-3.5" />
+                <LinkIcon className="h-3.5 w-3.5" />
                 Live
               </a>
             )}
@@ -85,9 +85,8 @@ export function Projects() {
     <section id="work" aria-labelledby="work-heading" className="gutter scroll-mt-20 py-16 sm:py-20">
       <SectionHeading title="Featured work" />
 
-      {/* Filter pills + the circular "see everything" affordance */}
       <Reveal delay={0.06}>
-        <div className="mt-8 flex items-center justify-between gap-4">
+        <div className="mt-8">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter work by type">
             {PROJECT_FILTERS.map((option) => {
               const active = option === filter;
@@ -105,16 +104,6 @@ export function Projects() {
               );
             })}
           </div>
-
-          <a
-            href="https://github.com/web3wizzz"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="See every repository on GitHub"
-            className="circle-btn shrink-0"
-          >
-            <ArrowUpRightIcon className="h-5 w-5" />
-          </a>
         </div>
       </Reveal>
 

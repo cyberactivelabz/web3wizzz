@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import avatar from '../assets/avatar.png';
-import { ArrowDownRightIcon } from '../components/Icons';
-import { CAPABILITIES, DISCOVERY_CALL_HREF, PROFILE } from '../data/content';
+import { CAPABILITIES, PROFILE } from '../data/content';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -39,14 +38,6 @@ export function Hero() {
         <motion.div {...rise(0.1)} className="order-1">
           <p className="text-sm font-semibold">{PROFILE.realName}</p>
           <p className="meta mt-1">{PROFILE.since}</p>
-
-          <a
-            href="#about"
-            aria-label="Scroll to the about section"
-            className="circle-btn mt-8"
-          >
-            <ArrowDownRightIcon className="h-5 w-5" />
-          </a>
         </motion.div>
 
         {/* Portrait: high-contrast, centred, the way the reference frames it */}
@@ -65,26 +56,11 @@ export function Hero() {
 
         {/* Right rail: statement, then capabilities stacked flush right */}
         <motion.div {...rise(0.26)} className="order-2 md:order-3 md:text-right">
-          <p className="ml-auto max-w-[32ch] text-sm leading-relaxed text-muted">
+          <p className="max-w-[32ch] text-sm leading-relaxed text-muted md:ml-auto md:text-right">
             {PROFILE.intro}
           </p>
 
-          <a
-            href={DISCOVERY_CALL_HREF}
-            className="magnetic-cta group mt-7 inline-flex items-center gap-3 text-sm font-semibold md:justify-end"
-          >
-            <span className="border-b border-ink pb-1 transition-colors group-hover:border-muted group-hover:text-muted">
-              Book a discovery call
-            </span>
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-            >
-              ↗
-            </span>
-          </a>
-
-          <ul className="mt-10 space-y-3 md:mt-16">
+          <ul className="mt-6 space-y-3 md:mt-16">
             {CAPABILITIES.map((item) => (
               <li key={item} className="text-sm font-medium">
                 {item}

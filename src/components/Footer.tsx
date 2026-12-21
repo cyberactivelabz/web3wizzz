@@ -1,4 +1,5 @@
 import { PROFILE } from '../data/content';
+import { HomeIcon } from './Icons';
 
 export function Footer() {
   return (
@@ -8,8 +9,12 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {PROFILE.alias} — {PROFILE.realName}
           </p>
-          <a href="#top" className="transition-colors hover:text-white dark:hover:text-ink">
-            Back to top &uarr;
+          <a
+            href="#top"
+            className="inline-flex items-center gap-2 transition-colors hover:text-white dark:hover:text-ink"
+          >
+            <HomeIcon className="h-3.5 w-3.5" />
+            Back to top
           </a>
         </div>
       </div>

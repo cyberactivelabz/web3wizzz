@@ -12,30 +12,6 @@ const base = {
   'aria-hidden': true,
 };
 
-export function ArrowUpRightIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M7 17 17 7M8 7h9v9" />
-    </svg>
-  );
-}
-
-export function ArrowDownRightIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M7 7l10 10M17 8v9H8" />
-    </svg>
-  );
-}
-
-export function ArrowDownIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M12 5v14M6 13l6 6 6-6" />
-    </svg>
-  );
-}
-
 export function PlusIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
@@ -94,11 +70,39 @@ export function FileTextIcon({ className }: IconProps) {
   );
 }
 
-export function ExternalLinkIcon({ className }: IconProps) {
+export function UserIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
-      <path d="M14 4h6v6M20 4 10 14" />
-      <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M5 20a7 7 0 0 1 14 0" />
+    </svg>
+  );
+}
+
+export function InfoIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </svg>
+  );
+}
+
+export function LinkIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M10 13.5 8.5 15a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0" />
+      <path d="m14 10.5 1.5-1.5a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0" />
+      <path d="m9 15 6-6" />
+    </svg>
+  );
+}
+
+export function HomeIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="m3 10 9-7 9 7" />
+      <path d="M5 9v11h14V9M9 20v-6h6v6" />
     </svg>
   );
 }

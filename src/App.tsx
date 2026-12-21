@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { Footer } from './components/Footer';
 import { FloatingTextBackground } from './components/FloatingTextBackground';
 import { Navbar } from './components/Navbar';
@@ -8,12 +8,22 @@ import { Hero } from './sections/Hero';
 const About = lazy(() => import('./sections/About').then((m) => ({ default: m.About })));
 const Projects = lazy(() => import('./sections/Projects').then((m) => ({ default: m.Projects })));
 const Skills = lazy(() => import('./sections/Skills').then((m) => ({ default: m.Skills })));
+const TechStack = lazy(() => import('./sections/TechStack').then((m) => ({ default: m.TechStack })));
 const Timeline = lazy(() => import('./sections/Timeline').then((m) => ({ default: m.Timeline })));
 const Contact = lazy(() => import('./sections/Contact').then((m) => ({ default: m.Contact })));
 
 const fallback = <div className="h-64" role="status" aria-label="Loading section" />;
 
 export default function App() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+
+  const toggleTheme = () => {
+    const next = !dark;
+    document.documentElement.classList.toggle('dark', next);
+    localStorage.setItem('web3wizzz-theme', next ? 'dark' : 'light');
+    setDark(next);
+  };
+
   return (
     <>
       <FloatingTextBackground />
@@ -25,11 +35,12 @@ export default function App() {
           Skip to content
         </a>
 
-        <Navbar />
+        <Navbar dark={dark} onToggleTheme={toggleTheme} />
 
         <main id="main">
           <Hero />
           <Suspense fallback={fallback}>
+            <TechStack />
             <About />
             <Projects />
             <Skills />
