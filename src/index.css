@@ -40,50 +40,6 @@
   contain: layout paint style;
 }
 
-.hero-signal {
-  opacity: 0.72;
-  transform: rotate(-12deg);
-}
-
-.hero-signal__ring,
-.hero-signal__orbit,
-.hero-signal__core {
-  position: absolute;
-  display: block;
-}
-
-.hero-signal__ring {
-  inset: 10%;
-  border: 1px solid rgb(var(--color-ink) / 0.18);
-  border-radius: 50%;
-}
-
-.hero-signal__ring--inner {
-  inset: 28%;
-  border-color: rgb(var(--color-ink) / 0.32);
-  animation: signal-pulse 4s ease-in-out infinite;
-}
-
-.hero-signal__core {
-  inset: 44%;
-  border-radius: 50%;
-  background: rgb(var(--color-ink));
-  box-shadow: 0 0 0 10px rgb(var(--color-ink) / 0.08), 0 0 36px rgb(var(--color-ink) / 0.25);
-}
-
-.hero-signal__orbit {
-  inset: 2% 20%;
-  border: 1px solid rgb(var(--color-ink) / 0.22);
-  border-radius: 50%;
-  animation: signal-orbit 9s linear infinite;
-}
-
-.hero-signal__orbit--two {
-  inset: 20% 2%;
-  animation-duration: 12s;
-  animation-direction: reverse;
-}
-
 .project-preview {
   position: relative;
   isolation: isolate;
@@ -129,7 +85,7 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
   padding-right: 1.25rem;
 }
 
@@ -141,24 +97,6 @@
 
 .brand-mark {
   font-family: 'Billo', 'Brush Script MT', 'Segoe Script', cursive;
-}
-
-@keyframes signal-pulse {
-  0%,
-  100% {
-    transform: scale(0.92);
-    opacity: 0.55;
-  }
-  50% {
-    transform: scale(1.08);
-    opacity: 1;
-  }
-}
-
-@keyframes signal-orbit {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 @keyframes stack-marquee-scroll {

@@ -21,18 +21,6 @@ export function Hero() {
         <span className="block">portfolio</span>
       </motion.h1>
 
-      <motion.div
-        {...rise(0.06)}
-        className="hero-signal pointer-events-none absolute right-[8%] top-24 hidden h-40 w-40 sm:block lg:right-[14%] lg:top-28 lg:h-56 lg:w-56"
-        aria-hidden="true"
-      >
-        <span className="hero-signal__ring hero-signal__ring--outer" />
-        <span className="hero-signal__ring hero-signal__ring--inner" />
-        <span className="hero-signal__core" />
-        <span className="hero-signal__orbit hero-signal__orbit--one" />
-        <span className="hero-signal__orbit hero-signal__orbit--two" />
-      </motion.div>
-
       {/* Meta row: who, portrait, what it says */}
       <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)] md:items-start md:gap-6">
         <motion.div {...rise(0.1)} className="order-1">

@@ -50,7 +50,7 @@ function StackIcon({ item }: { item: StackItem }) {
     return (
       <svg
         viewBox="0 0 24 24"
-        className="stack-marquee__logo h-6 w-6 shrink-0"
+        className="stack-marquee__logo h-10 w-10 shrink-0"
         fill="currentColor"
         role="img"
         aria-label={item.label}
@@ -63,7 +63,7 @@ function StackIcon({ item }: { item: StackItem }) {
   if ('iconifyIcon' in item) {
     return (
       <span
-        className="stack-marquee__logo stack-marquee__logo--brand flex h-6 w-6 shrink-0 items-center justify-center"
+        className="stack-marquee__logo stack-marquee__logo--brand flex h-10 w-10 shrink-0 items-center justify-center"
         role="img"
         aria-label={item.label}
       >
@@ -76,7 +76,7 @@ function StackIcon({ item }: { item: StackItem }) {
     <img
       src={item.imageIcon}
       alt={item.label}
-      className="stack-marquee__logo stack-marquee__logo--image h-6 w-6 object-contain"
+      className="stack-marquee__logo stack-marquee__logo--image h-10 w-10 object-contain"
     />
   );
 }
@@ -84,10 +84,10 @@ function StackIcon({ item }: { item: StackItem }) {
 export function TechStack() {
   return (
     <section aria-labelledby="tech-stack-heading" className="py-10 sm:py-12">
-      <div className="mx-6 max-w-4xl py-4 sm:mx-auto">
+      <div className="mx-6 max-w-3xl py-4 sm:mx-auto">
         <h2
           id="tech-stack-heading"
-          className="mb-3 text-center text-sm font-medium tracking-[0.12em] text-muted"
+          className="display mb-6 text-center text-[clamp(2.25rem,6vw,4.25rem)] text-muted"
         >
           Tech Stack
         </h2>
@@ -103,7 +103,7 @@ export function TechStack() {
                 {STACK.map((item) => (
                   <li
                     key={item.label}
-                    className="flex h-7 w-7 shrink-0 items-center justify-center"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center"
                   >
                     <StackIcon item={item} />
                   </li>
