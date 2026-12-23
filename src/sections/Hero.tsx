@@ -36,8 +36,11 @@ export function Hero() {
           <img
             src={avatar}
             alt={`Portrait of ${PROFILE.realName}`}
-            width={520}
-            height={620}
+            width={400}
+            height={400}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full max-w-[380px] object-contain contrast-125 grayscale"
           />
         </motion.div>

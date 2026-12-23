@@ -91,6 +91,9 @@ export function TechStack() {
         >
           Tech Stack
         </h2>
+        <p className="mx-auto mb-6 max-w-[52ch] text-center text-sm leading-relaxed text-muted">
+          A focused toolkit for building secure smart contracts and reliable, end-to-end Web3 products.
+        </p>
         <div className="stack-marquee">
           <div className="stack-marquee__track">
             {[false, true].map((duplicate) => (

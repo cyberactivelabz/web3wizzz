@@ -1,5 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { GithubIcon, LinkedinIcon, MailIcon, XIcon } from '../components/Icons';
+import {
+  FileTextIcon,
+  GithubIcon,
+  InstagramIcon,
+  LinkedinIcon,
+  XIcon,
+} from '../components/Icons';
 import { Reveal } from '../components/Reveal';
 import { PROFILE } from '../data/content';
 
@@ -21,14 +27,11 @@ export function Contact() {
   };
 
   const socials = [
-    {
-      label: 'Email',
-      href: "mailto:eliasworkspace247@gmail.com?cc=web3wizzz@outlook.com&subject=Web3%20Project%20Inquiry&body=Hi%20there%2C%20I'd%20like%20to%20discuss%20a%20project...",
-      Icon: MailIcon,
-    },
+    { label: 'Instagram', href: 'https://www.instagram.com/web3.wizzz/', Icon: InstagramIcon },
     { label: 'GitHub', href: PROFILE.github, Icon: GithubIcon },
     { label: 'X', href: PROFILE.twitter, Icon: XIcon },
     { label: 'LinkedIn', href: PROFILE.linkedin, Icon: LinkedinIcon },
+    { label: 'Resume', href: PROFILE.resume, Icon: FileTextIcon, download: true },
   ];
 
   return (
@@ -113,12 +116,13 @@ export function Contact() {
 
           <Reveal delay={0.14}>
             <ul className="space-y-0 border-t border-white/15">
-              {socials.map(({ label, href, Icon }) => (
+              {socials.map(({ label, href, Icon, download }) => (
                 <li key={label} className="border-b border-white/15">
                   <a
                     href={href}
-                    target={href.startsWith('mailto') ? undefined : '_blank'}
-                    rel="noreferrer"
+                    target={download || href.startsWith('mailto') ? undefined : '_blank'}
+                    rel={download || href.startsWith('mailto') ? undefined : 'noreferrer'}
+                    download={download}
                     className="group flex items-center gap-4 py-5 transition-colors hover:text-white/70"
                   >
                     <Icon className="h-4 w-4 shrink-0" />

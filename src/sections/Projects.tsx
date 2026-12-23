@@ -1,9 +1,10 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useState } from 'react';
+import { Icon } from '@iconify/react';
+import webIcon from '@iconify-icons/mdi/web';
+import { useRef, useState } from 'react';
 import {
   FileTextIcon,
   GithubIcon,
-  LinkIcon,
 } from '../components/Icons';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
@@ -11,8 +12,22 @@ import { PROJECTS, PROJECT_FILTERS, type Project } from '../data/content';
 
 function ProjectCard({ project }: { project: Project }) {
   const reduce = useReducedMotion();
+  const previewRef = useRef<HTMLVideoElement>(null);
   const linkCls =
     'inline-flex items-center gap-1.5 text-[11px] font-medium text-muted transition-colors hover:text-ink';
+
+  const playPreview = () => {
+    if (reduce) return;
+
+    const playback = previewRef.current?.play();
+    if (playback) {
+      void playback.catch((error: unknown) => {
+        console.error(`Unable to play the ${project.title} preview`, error);
+      });
+    }
+  };
+
+  const pausePreview = () => previewRef.current?.pause();
 
   return (
     <motion.article
@@ -21,15 +36,24 @@ function ProjectCard({ project }: { project: Project }) {
       style={{ transformPerspective: 900 }}
       className="group flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-ink"
     >
-      <div className="project-preview aspect-[1.91/1] bg-panel">
-        <img
-          src={project.ogImage}
-          alt={`Open Graph preview for ${project.title}`}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover"
-        />
-      </div>
+      {project.video && (
+        <div className="project-preview aspect-[1.91/1] bg-panel">
+          <video
+            ref={previewRef}
+            src={project.video}
+            aria-label={`${project.title} product demo`}
+            controls
+            muted
+            playsInline
+            preload="none"
+            onMouseEnter={playPreview}
+            onMouseLeave={pausePreview}
+            onFocus={playPreview}
+            onBlur={pausePreview}
+            className="h-full w-full object-cover"
+          />
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between gap-4">
@@ -57,8 +81,8 @@ function ProjectCard({ project }: { project: Project }) {
             )}
             {project.demo && (
               <a href={project.demo} target="_blank" rel="noreferrer" className={linkCls}>
-                <LinkIcon className="h-3.5 w-3.5" />
-                Live
+                <Icon icon={webIcon} className="h-3.5 w-3.5" aria-hidden="true" />
+                Web
               </a>
             )}
             {project.report && (

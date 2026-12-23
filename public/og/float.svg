@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#090f1d"/>
+      <stop offset="1" stop-color="#151c31"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" x2="1">
+      <stop stop-color="#86e7d0"/>
+      <stop offset="1" stop-color="#78a4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g opacity=".12" stroke="#7890ad">
+    <path d="M0 105h1200M0 210h1200M0 315h1200M0 420h1200M0 525h1200"/>
+    <path d="M100 0v630M300 0v630M500 0v630M700 0v630M900 0v630M1100 0v630"/>
+  </g>
+  <g transform="translate(68 68)">
+    <rect width="58" height="58" rx="16" fill="url(#mint)"/>
+    <path d="M16 17h26v24H16z" fill="#0b1322"/>
+    <path d="M22 11h14v8H22z" fill="#eafffa"/>
+  </g>
+  <text x="145" y="105" fill="#dbe5f2" font-family="DejaVu Sans" font-size="22" font-weight="700" letter-spacing="6">AGENT WALLET</text>
+  <text x="65" y="300" fill="#f7f9ff" font-family="DejaVu Sans" font-size="155" font-weight="800" letter-spacing="-8">FLOAT</text>
+  <text x="72" y="370" fill="#dbe5f2" font-family="DejaVu Sans" font-size="36">
+    Give agents a float, <tspan fill="#86e7d0" font-weight="700">not your keys.</tspan>
+  </text>
+  <rect x="72" y="398" width="560" height="5" fill="url(#mint)"/>
+  <g transform="translate(760 145)">
+    <rect width="340" height="330" rx="24" fill="#0d1726" stroke="#4d6079" stroke-width="2"/>
+    <text x="28" y="50" fill="#9faec1" font-family="DejaVu Sans" font-size="18" letter-spacing="3">AGENT MANDATE</text>
+    <g transform="translate(28 78)">
+      <rect width="284" height="64" rx="10" fill="#17283a"/>
+      <text x="18" y="27" fill="#94a1b8" font-family="DejaVu Sans" font-size="16">PER TRANSACTION</text>
+      <text x="18" y="52" fill="#f7f9ff" font-family="DejaVu Sans" font-size="22" font-weight="700">150 tUSD8</text>
+      <rect y="82" width="284" height="64" rx="10" fill="#17283a"/>
+      <text x="18" y="109" fill="#94a1b8" font-family="DejaVu Sans" font-size="16">DAILY LIMIT</text>
+      <text x="18" y="134" fill="#f7f9ff" font-family="DejaVu Sans" font-size="22" font-weight="700">400 tUSD8</text>
+      <rect y="164" width="284" height="64" rx="10" fill="#17283a"/>
+      <circle cx="27" cy="196" r="9" fill="#86e7d0"/>
+      <text x="48" y="203" fill="#cbd7e8" font-family="DejaVu Sans" font-size="20">Policy approved</text>
+    </g>
+  </g>
+</svg>

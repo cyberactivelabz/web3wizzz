@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#080d1c"/><stop offset="1" stop-color="#11172d"/></linearGradient><linearGradient id="blue" x1="0" x2="1"><stop stop-color="#586cff"/><stop offset="1" stop-color="#8d74ff"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g transform="translate(55 62)"><path d="M0 0h42l28 28-28 28H0V0z" fill="#5870ff"/><path d="M14 12h28v32H14z" fill="#9daaff" opacity=".8"/><text x="105" y="38" fill="#dfe5f7" font-family="DejaVu Sans" font-size="24" font-weight="700" letter-spacing="6">BUILT ON ARC</text></g>
+  <text x="55" y="275" fill="#fff" font-family="DejaVu Sans" font-size="185" font-weight="800" letter-spacing="-12">DA$H</text>
+  <rect x="55" y="330" width="540" height="5" fill="url(#blue)"/>
+  <text x="55" y="400" fill="#dbe3fb" font-family="DejaVu Sans" font-size="38">Non-custodial <tspan fill="#7d8cff" font-weight="700">USDC</tspan> payments on Arc</text>
+  <g transform="translate(785 125)">
+    <rect width="330" height="230" rx="24" fill="#10172c" stroke="#536184" stroke-width="2"/>
+    <text x="28" y="48" fill="#9da8c5" font-family="DejaVu Sans" font-size="18" letter-spacing="3">USDC BALANCE</text>
+    <text x="28" y="112" fill="#fff" font-family="DejaVu Sans" font-size="58" font-weight="700">1,250.00</text>
+    <text x="250" y="112" fill="#91a0ff" font-family="DejaVu Sans" font-size="22" font-weight="700">USDC</text>
+  </g>
+  <g transform="translate(780 390)"><rect width="245" height="170" rx="18" fill="#f8faff"/><g fill="#11152a" font-family="DejaVu Sans Mono" font-size="18"><text x="35" y="45">11 10 01 11</text><text x="35" y="75">01 11 10 01</text><text x="35" y="105">10 01 11 10</text><text x="35" y="135">11 10 01 11</text></g></g>
+  <g fill="#778cff"><circle cx="1070" cy="475" r="18"/><circle cx="1120" cy="475" r="18"/><circle cx="1095" cy="525" r="18"/></g>
+</svg>

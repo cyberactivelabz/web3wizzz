@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0b1020"/><stop offset="1" stop-color="#151e37"/></linearGradient><linearGradient id="green" x1="0" x2="1"><stop stop-color="#72e2cb"/><stop offset="1" stop-color="#91adff"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g opacity=".14" stroke="#667da6"><path d="M0 105h1200M0 210h1200M0 315h1200M0 420h1200M0 525h1200"/><path d="M100 0v630M300 0v630M500 0v630M700 0v630M900 0v630M1100 0v630"/></g>
+  <g fill="#96a6c7" font-family="DejaVu Sans Mono" font-size="18"><text x="70" y="95">//// EVM BYTECODE</text><text x="780" y="95">// STACK (LIFO)</text></g>
+  <g fill="#6579a2" font-family="DejaVu Sans Mono" font-size="22"><text x="780" y="145">0x60  PUSH1  0x80</text><text x="780" y="180">0x60  PUSH1  0x40</text><text x="780" y="215">0x52  MSTORE</text><text x="780" y="250">0x5a  GAS</text><text x="780" y="285">0xf1  CALL</text></g>
+  <text x="58" y="295" fill="#f7f9ff" font-family="DejaVu Sans" font-size="112" font-weight="800" letter-spacing="-7">Go EVM Lite</text>
+  <text x="65" y="365" fill="#dbe5ff" font-family="DejaVu Sans" font-size="34">Lightweight EVM built from scratch in <tspan fill="#72e2cb">Go</tspan></text>
+  <rect x="65" y="392" width="600" height="5" fill="url(#green)"/>
+  <g transform="translate(65 450)" fill="url(#green)" opacity=".55"><rect width="70" height="70" rx="8"/><rect x="90" y="-25" width="70" height="95" rx="8"/><rect x="180" width="70" height="70" rx="8"/><rect x="270" y="-25" width="70" height="95" rx="8"/></g>
+  <g transform="translate(760 370)"><rect width="330" height="180" rx="18" fill="#11182b" stroke="#455572"/><text x="25" y="45" fill="#72e2cb" font-family="DejaVu Sans Mono" font-size="20">STACK</text><g fill="#7e90b3" font-family="DejaVu Sans Mono" font-size="20"><text x="25" y="82">0x80</text><text x="25" y="112">0x40</text><text x="25" y="142">0x20</text></g></g>
+</svg>

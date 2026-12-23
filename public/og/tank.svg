@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#09111e"/><stop offset="1" stop-color="#151f31"/></linearGradient><linearGradient id="tank" x1="0" x2="1"><stop stop-color="#74dcbf"/><stop offset="1" stop-color="#78a5ff"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g opacity=".11" stroke="#718fa8"><path d="M0 105h1200M0 210h1200M0 315h1200M0 420h1200M0 525h1200"/><path d="M100 0v630M300 0v630M500 0v630M700 0v630M900 0v630M1100 0v630"/></g>
+  <g transform="translate(68 68)"><rect width="52" height="52" rx="12" fill="#7adac1"/><path d="M14 16h24v20H14z" fill="#0b1624"/><path d="M20 10h12v6H20z" fill="#e8fff8"/></g>
+  <text x="145" y="105" fill="#dbe5f2" font-family="DejaVu Sans" font-size="22" font-weight="700" letter-spacing="6">DECENTRALIZED STORAGE</text>
+  <text x="65" y="300" fill="#f7f9ff" font-family="DejaVu Sans" font-size="155" font-weight="800" letter-spacing="-8">TANK</text>
+  <text x="72" y="370" fill="#dbe5f2" font-family="DejaVu Sans" font-size="36">S3 for <tspan fill="#74dcbf" font-weight="700">Web3</tspan></text>
+  <rect x="72" y="398" width="500" height="5" fill="url(#tank)"/>
+  <g transform="translate(760 155)">
+    <rect width="340" height="300" rx="24" fill="#0d1726" stroke="#4d6079" stroke-width="2"/>
+    <g transform="translate(60 55)" fill="#73d9bf" opacity=".85"><rect width="45" height="45" rx="6"/><rect x="65" width="45" height="45" rx="6"/><rect x="130" width="45" height="45" rx="6"/><rect y="65" width="45" height="45" rx="6"/><rect x="65" y="65" width="45" height="45" rx="6"/><rect x="130" y="65" width="45" height="45" rx="6"/></g>
+    <text x="55" y="205" fill="#a9b7cc" font-family="DejaVu Sans" font-size="18" letter-spacing="3">VERIFIED CHUNKS</text>
+    <path d="M55 235h230" stroke="#526681" stroke-width="4"/><path d="M55 235h175" stroke="#74dcbf" stroke-width="4"/>
+  </g>
+</svg>

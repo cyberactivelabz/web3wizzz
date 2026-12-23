@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { PROFILE } from '../data/content';
-import { CloseIcon, MenuIcon, MinusIcon, PlusIcon } from './Icons';
+import { CloseIcon, MenuIcon } from './Icons';
 import { SocialActions } from './SocialActions';
 
 const LINKS = [
@@ -18,7 +18,6 @@ interface NavbarProps {
 
 export function Navbar({ dark, onToggleTheme }: NavbarProps) {
   const [open, setOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -33,7 +32,6 @@ export function Navbar({ dark, onToggleTheme }: NavbarProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false);
-        setContactOpen(false);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -71,7 +69,6 @@ export function Navbar({ dark, onToggleTheme }: NavbarProps) {
             dark={dark}
             onToggleTheme={onToggleTheme}
             className="flex items-center gap-px min-[360px]:gap-0.5 sm:gap-1"
-            placement="header"
           />
           <button
             type="button"
@@ -99,58 +96,15 @@ export function Navbar({ dark, onToggleTheme }: NavbarProps) {
             <div className="gutter mx-auto w-full max-w-[1180px] py-4">
               <ul>
                 {LINKS.map((link) => (
-                  link.href === '#contact' ? (
-                    <li key={link.href} className="border-b border-line last:border-0">
-                      <button
-                        type="button"
-                        onClick={() => setContactOpen((current) => !current)}
-                        aria-expanded={contactOpen}
-                        aria-controls="mobile-contact-options"
-                        className="flex w-full items-center justify-between py-4 text-left text-lg font-semibold tracking-display"
-                      >
-                        Contact
-                        <span aria-hidden="true">
-                          {contactOpen ? (
-                            <MinusIcon className="h-4 w-4" />
-                          ) : (
-                            <PlusIcon className="h-4 w-4" />
-                          )}
-                        </span>
-                      </button>
-                      <AnimatePresence initial={false}>
-                        {contactOpen && (
-                          <motion.div
-                            id="mobile-contact-options"
-                            initial={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                            animate={reduce ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
-                            exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                            className="overflow-hidden pb-4"
-                          >
-                            <SocialActions
-                              dark={dark}
-                              onToggleTheme={onToggleTheme}
-                              className="grid grid-cols-2 gap-2"
-                              placement="menu"
-                            />
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </li>
-                  ) : (
-                    <li key={link.href} className="border-b border-line last:border-0">
-                      <a
-                        href={link.href}
-                        onClick={() => {
-                          setOpen(false);
-                          setContactOpen(false);
-                        }}
-                        className="block py-4 text-lg font-semibold tracking-display"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  )
+                  <li key={link.href} className="border-b border-line last:border-0">
+                    <a
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="block py-4 text-lg font-semibold tracking-display"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </div>

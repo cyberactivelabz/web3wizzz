@@ -93,26 +93,31 @@ export function FloatingTextBackground() {
         label.style.setProperty('--cursor-y', `${(pushY / 260) * influence * 7}px`);
       });
 
-      frame = requestAnimationFrame(animatePointer);
+      if (Math.abs(pointerX - currentX) > 0.1 || Math.abs(pointerY - currentY) > 0.1) {
+        frame = requestAnimationFrame(animatePointer);
+      } else {
+        frame = 0;
+      }
     };
 
     const handlePointerMove = (event: PointerEvent) => {
       pointerX = event.clientX;
       pointerY = event.clientY;
+      if (!frame) frame = requestAnimationFrame(animatePointer);
     };
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
         cancelAnimationFrame(frame);
+        frame = 0;
       } else if (!mediaQuery.matches) {
         updateCenters();
-        frame = requestAnimationFrame(animatePointer);
+        if (!frame) frame = requestAnimationFrame(animatePointer);
       }
     };
 
     if (!mediaQuery.matches) {
       updateCenters();
-      frame = requestAnimationFrame(animatePointer);
       window.addEventListener('pointermove', handlePointerMove, { passive: true });
       window.addEventListener('resize', updateCenters, { passive: true });
       document.addEventListener('visibilitychange', handleVisibilityChange);

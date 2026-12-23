@@ -33,7 +33,7 @@ export interface Stat {
 
 export const STATS: Stat[] = [
   { value: '$1K+', label: 'TVL reviewed' },
-  { value: '5+', label: 'Findings reported' },
+  { value: '3+', label: 'Findings reported' },
   { value: '2+', label: 'Years shipping' },
 ];
 
@@ -44,7 +44,7 @@ export interface Project {
   description: string;
   category: 'Audits' | 'Protocols' | 'Tooling';
   tags: string[];
-  ogImage: string;
+  video?: string;
   github?: string;
   demo?: string;
   report?: string;
@@ -59,9 +59,20 @@ export const PROJECTS: Project[] = [
       'A Web3 wallet project for managing and interacting with digital assets.',
     category: 'Protocols',
     tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Solidity', 'Foundry', 'Arc'],
-    ogImage:
-      'https://opengraph.githubassets.com/2812b8fcbbd80c11bedc44bed3d2ffb2e830510e5b11edd03c01e47f9f15ee5d/web3wizzz/billfold',
+    video: '/videos/billfold-demo.mp4',
     github: 'https://github.com/web3wizzz/billfold',
+  },
+  {
+    id: 'float',
+    title: 'Float',
+    kicker: 'Agent wallet payments',
+    description:
+      'An agent wallet for tUSD8 on Aevum, with policy-controlled vault payments, escrow, scheduled transfers, and a web console.',
+    category: 'Protocols',
+    tags: ['TypeScript', 'Solidity', 'Foundry', 'Aevum', 'tUSD8'],
+    video: '/videos/float-demo.mp4',
+    github: 'https://github.com/web3wizzz/float',
+    demo: 'https://float-blush-nu.vercel.app',
   },
   {
     id: 'go-evm-lite',
@@ -71,8 +82,6 @@ export const PROJECTS: Project[] = [
       'A lightweight EVM built from scratch to explore bytecode execution, 256-bit arithmetic, memory, storage, gas and contract state.',
     category: 'Tooling',
     tags: ['Go', 'EVM', 'Ethereum'],
-    ogImage:
-      'https://opengraph.githubassets.com/232a574f7d12d12fe0d709d0adc1a5e60e88f794954febad05de54e71ce5123b/web3wizzz/go-evm-lite',
     github: 'https://github.com/web3wizzz/go-evm-lite',
   },
   {
@@ -93,22 +102,8 @@ export const PROJECTS: Project[] = [
       'Foundry',
       'Arc',
     ],
-    ogImage:
-      'https://opengraph.githubassets.com/60cd03f42521bec2e8252081da3717c32e5ac239b1a67516c29eafd625d239d3/web3wizzz/Dash_Escrow_Payment',
     github: 'https://github.com/web3wizzz/Dash_Escrow_Payment',
     demo: 'https://dash-web3wizzz.vercel.app',
-  },
-  {
-    id: 'flint',
-    title: 'Flint',
-    kicker: 'Soroban security tooling',
-    description:
-      'A static security scanner for Soroban smart contracts, with an on-chain audit registry on Stellar testnet and an MCP server for AI agents.',
-    category: 'Audits',
-    tags: ['Rust', 'Soroban', 'Stellar'],
-    ogImage:
-      'https://opengraph.githubassets.com/17787600c323a1148b26ec5aa476fc9c92f829879c439d3f1ec09af14afb2df7/web3wizzz/flint',
-    github: 'https://github.com/web3wizzz/flint',
   },
   {
     id: 'tank',
@@ -118,8 +113,6 @@ export const PROJECTS: Project[] = [
       'Decentralized, verifiable file storage with Reed-Solomon redundancy and on-chain proofs.',
     category: 'Tooling',
     tags: ['Go', 'Next.js', 'React', 'TypeScript', 'SQLite', 'Solidity', 'Foundry', 'Anvil'],
-    ogImage:
-      'https://opengraph.githubassets.com/cc059bad88a70301f445ad52026b501c60a0c9bad1ba97729b1b567ff51e6c7c/web3wizzz/tank',
     github: 'https://github.com/web3wizzz/tank',
   },
 ];
@@ -183,7 +176,7 @@ export const TIMELINE: TimelineEntry[] = [
   {
     period: '2022 — 2023',
     role: 'Community manager',
-    org: 'Crypto community · remote',
+    org: 'Crypto community',
     summary:
       'Managed community engagement and moderation, hosted AMAs and educational events, and helped members use wallets and DeFi safely.',
   },

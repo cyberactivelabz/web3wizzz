@@ -1,6 +1,7 @@
 import { Suspense, lazy, useState } from 'react';
 import { Footer } from './components/Footer';
 import { FloatingTextBackground } from './components/FloatingTextBackground';
+import { InvertedCursor } from './components/InvertedCursor';
 import { Navbar } from './components/Navbar';
 import { Hero } from './sections/Hero';
 
@@ -26,6 +27,7 @@ export default function App() {
 
   return (
     <>
+      <InvertedCursor />
       <FloatingTextBackground />
       <div className="sheet relative z-10 min-h-screen">
         <a
@@ -40,8 +42,8 @@ export default function App() {
         <main id="main">
           <Hero />
           <Suspense fallback={fallback}>
-            <TechStack />
             <About />
+            <TechStack />
             <Projects />
             <Skills />
             <Timeline />

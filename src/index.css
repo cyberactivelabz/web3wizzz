@@ -30,6 +30,11 @@
   --color-surface: 24 24 23;
 }
 
+html.has-inverted-cursor,
+html.has-inverted-cursor * {
+  cursor: none !important;
+}
+
 #floating-text-background {
   position: fixed;
   inset: 0;
@@ -44,6 +49,27 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+}
+
+.inverted-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0)
+    translate(-50%, -50%);
+  transition: opacity 120ms ease;
+}
+
+.inverted-cursor--visible {
+  opacity: 1;
 }
 
 .stack-marquee {
@@ -76,9 +102,14 @@
   filter: grayscale(1) invert(1);
 }
 
-.stack-marquee:hover .stack-marquee__track,
-.stack-marquee:focus-within .stack-marquee__track {
+.stack-marquee:active .stack-marquee__track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stack-marquee:hover .stack-marquee__track {
+    animation-play-state: paused;
+  }
 }
 
 .stack-marquee__group {
