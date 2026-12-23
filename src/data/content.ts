@@ -169,7 +169,7 @@ export const TIMELINE: TimelineEntry[] = [
   {
     period: '2023 — 2025',
     role: 'Freelance software developer',
-    org: 'Self-employed · remote',
+    org: 'Self-employed',
     summary:
       'Built smart contracts and DeFi features, responsive React applications, and Go or TypeScript microservices. Reviewed contract code for common security flaws and managed delivery independently.',
   },
