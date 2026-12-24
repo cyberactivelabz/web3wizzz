@@ -27,7 +27,7 @@ export function Contact() {
   };
 
   const socials = [
-    { label: 'Instagram', href: 'https://www.instagram.com/web3.wizzz/', Icon: InstagramIcon },
+    { label: 'Instagram', href: 'https://www.instagram.com/wizzy.dev242/', Icon: InstagramIcon },
     { label: 'GitHub', href: PROFILE.github, Icon: GithubIcon },
     { label: 'X', href: PROFILE.twitter, Icon: XIcon },
     { label: 'LinkedIn', href: PROFILE.linkedin, Icon: LinkedinIcon },
