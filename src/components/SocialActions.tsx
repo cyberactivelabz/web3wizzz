@@ -29,7 +29,7 @@ const SOCIAL_LINKS = [
   {
     label: 'Instagram',
     ariaLabel: 'Instagram profile',
-    href: 'https://www.instagram.com/web3.wizzz/',
+    href: 'https://www.instagram.com/wizzy.dev242',
     Icon: InstagramIcon,
     external: true,
   },
