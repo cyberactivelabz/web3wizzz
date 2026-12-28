@@ -4,7 +4,7 @@ export const PROFILE = {
   alias: 'Web3wizzz',
   realName: 'Olubiyi Elijah',
   role: 'Web3 Developer, DeFi Engineer & Smart Contract Security',
-  since: 'Freelancing since 2023',
+  since: 'Active since 2023',
   intro:
     'I design, build and review on-chain systems, with a focus on secure smart contracts, DeFi applications and the tools that keep them reliable.',
   about:
